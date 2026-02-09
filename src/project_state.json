@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a website similar to the provided reference site, focused on publishing only a user-uploaded photo of Saddam Hussein.",
+  "architectural_notes": [
+    "Site should closely match the look/structure of the provided reference URL, but content is limited to a single user-provided photo (no additional images)."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Edit Images\n- Replace the portrait image with the user-provided Saddam Hussain photo (saddam-hussain-photo-hero.dim_1000x1200.png > saddam-hussain-photo-hero-v2.dim_1000x1200.png)",
+  "existing_features": [
+    {
+      "id": "feature-update-the-frontend-so-the-site-s-public-experience-is-a-single-photo-only-page-the-homepage-must-display-only-the-uploaded-photo-of-saddam-hussain-no-additional-visible-text-buttons-cards-navigation-footer-content-or-extra-sections",
+      "title": "Update the frontend so the site’s public experience is a single, photo-only page: the homepage must display only the uploaded photo of Saddam Hussain (no additional visible text, buttons, cards, navigation, footer content, or extra sections).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-or-disable-all-other-routes-pages-so-the-deployed-site-does-not-expose-additional-content-beyond-the-single-photo-page-e-g-vision-contact-get-involved-admin-any-non-root-route-should-redirect-to-or-render-the-same-photo-only-page",
+      "title": "Remove or disable all other routes/pages so the deployed site does not expose additional content beyond the single photo page (e.g., /vision, /contact, /get-involved, /admin). Any non-root route should redirect to / or render the same photo-only page.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-site-metadata-to-align-with-a-photo-only-site-set-the-document-title-description-to-english-text-for-a-simple-photo-page-and-ensure-social-preview-images-open-graph-twitter-use-the-same-uploaded-saddam-hussain-photo-asset-rather-than-any-other-generated-preview-image",
+      "title": "Update site metadata to align with a photo-only site: set the document title/description to English text for a simple photo page and ensure social preview images (Open Graph/Twitter) use the same uploaded Saddam Hussain photo asset rather than any other generated preview image.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-adopt-a-cohesive-visual-theme-consistent-with-a-minimal-photo-first-reference-site-style-a-clean-neutral-non-blue-purple-palette-with-simple-spacing-and-a-distraction-free-layout-that-keeps-the-focus-on-the-portrait",
+      "title": "Adopt a cohesive visual theme consistent with a minimal, photo-first reference-site style: a clean, neutral (non-blue/purple) palette with simple spacing and a distraction-free layout that keeps the focus on the portrait.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a website similar to https://chandramohanpatowary.in/ that publishes only the uploaded photo of Saddam Hussein",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Create a photo-only tribute website for Saddam Hussain (match reference style)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

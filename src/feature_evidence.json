@@ -1,0 +1,85 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-frontend-so-the-site-s-public-experience-is-a-single-photo-only-page-the-homepage-must-display-only-the-uploaded-photo-of-saddam-hussain-no-additional-visible-text-buttons-cards-navigation-footer-content-or-extra-sections",
+      "featureTitle": "Update the frontend so the site’s public experience is a single, photo-only page: the homepage must display only the uploaded photo of Saddam Hussain (no additional visible text, buttons, cards, navigation, footer content, or extra sections).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-remove-or-disable-all-other-routes-pages-so-the-deployed-site-does-not-expose-additional-content-beyond-the-single-photo-page-e-g-vision-contact-get-involved-admin-any-non-root-route-should-redirect-to-or-render-the-same-photo-only-page",
+      "featureTitle": "Remove or disable all other routes/pages so the deployed site does not expose additional content beyond the single photo page (e.g., /vision, /contact, /get-involved, /admin). Any non-root route should redirect to / or render the same photo-only page.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/SiteLayout.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-site-metadata-to-align-with-a-photo-only-site-set-the-document-title-description-to-english-text-for-a-simple-photo-page-and-ensure-social-preview-images-open-graph-twitter-use-the-same-uploaded-saddam-hussain-photo-asset-rather-than-any-other-generated-preview-image",
+      "featureTitle": "Update site metadata to align with a photo-only site: set the document title/description to English text for a simple photo page and ensure social preview images (Open Graph/Twitter) use the same uploaded Saddam Hussain photo asset rather than any other generated preview image.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-adopt-a-cohesive-visual-theme-consistent-with-a-minimal-photo-first-reference-site-style-a-clean-neutral-non-blue-purple-palette-with-simple-spacing-and-a-distraction-free-layout-that-keeps-the-focus-on-the-portrait",
+      "featureTitle": "Adopt a cohesive visual theme consistent with a minimal, photo-first reference-site style: a clean, neutral (non-blue/purple) palette with simple spacing and a distraction-free layout that keeps the focus on the portrait.",
+      "files": [
+        "frontend/src/components/SiteLayout.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

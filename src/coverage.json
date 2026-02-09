@@ -1,0 +1,85 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-09T06:07:13.852Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 4,
+    "implemented": 4,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Update the frontend so the site’s public experience is a single, photo-only page: the homepage must display only the uploaded photo of Saddam Hussain (no additional visible text, buttons, cards, navigation, footer content, or extra sections).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/App.tsx",
+          "frontend/public/assets/generated/saddam-hussain-photo-hero-v2.dim_1000x1200.png"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/App.tsx",
+          "frontend/public/assets/generated/saddam-hussain-photo-hero-v2.dim_1000x1200.png"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Remove or disable all other routes/pages so the deployed site does not expose additional content beyond the single photo page (e.g., /vision, /contact, /get-involved, /admin). Any non-root route should redirect to / or render the same photo-only page.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/SiteLayout.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/SiteLayout.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Update site metadata to align with a photo-only site: set the document title/description to English text for a simple photo page and ensure social preview images (Open Graph/Twitter) use the same uploaded Saddam Hussain photo asset rather than any other generated preview image.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/index.html",
+          "frontend/src/pages/HomePage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/index.html",
+          "frontend/src/pages/HomePage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Adopt a cohesive visual theme consistent with a minimal, photo-first reference-site style: a clean, neutral (non-blue/purple) palette with simple spacing and a distraction-free layout that keeps the focus on the portrait.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/src/components/SiteLayout.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/src/components/SiteLayout.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.html",
+    "frontend/public/assets/generated/saddam-hussain-photo-hero-v2.dim_1000x1200.png",
+    "frontend/src/App.tsx",
+    "frontend/src/components/SiteLayout.tsx",
+    "frontend/src/index.css",
+    "frontend/src/pages/HomePage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

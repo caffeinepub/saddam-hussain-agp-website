@@ -1,0 +1,92 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Photo-only tribute site (single-page, single-image)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Render a single photo-only homepage that displays only the Saddam Hussain portrait with no other visible UI.",
+      "acceptanceCriteria": [
+        "Visiting / shows exactly one visible content element: the Saddam Hussain photo.",
+        "No navigation bar, footer, calls-to-action, forms, or other page sections are rendered on the homepage.",
+        "No other images (e.g., background patterns, icons, illustrations) are displayed on the page."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Replace the current multi-section landing page with a minimal, photo-only view that renders only the portrait image using the updated asset (frontend/public/assets/generated/saddam-hussain-photo-hero-v2.dim_1000x1200.png). Ensure no other visible text, icons, buttons, links, background images, or decorative elements are rendered."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Remove all layout wrappers/components that render visible UI (navigation, footer, toasts, modals) so the homepage route renders only the photo-only view."
+        },
+        {
+          "path": "frontend/public/assets/generated/saddam-hussain-photo-hero-v2.dim_1000x1200.png",
+          "operation": "create",
+          "description": "Add the user-provided replacement portrait asset to be used as the only visible page content (replacing usage of saddam-hussain-photo-hero.dim_1000x1200.png)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Disable all non-root routes so any direct navigation to other paths redirects to / or renders the same photo-only view.",
+      "acceptanceCriteria": [
+        "Navigating directly to any existing non-root route (e.g., /vision, /contact, /admin) does not show other content pages and instead redirects to / or shows the same photo-only view.",
+        "Primary navigation links are not visible anywhere in the UI."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Collapse routing to a single public experience: keep / rendering the photo-only view and add a catch-all route (or equivalent router configuration) so any non-root path redirects to / or renders the same photo-only view. Remove other page routes from the route tree so they are not accessible."
+        },
+        {
+          "path": "frontend/src/components/SiteLayout.tsx",
+          "operation": "modify",
+          "description": "Remove or bypass rendering of PrimaryNav and footer so no navigation links or footer content can appear anywhere in the UI when the app renders the photo-only view."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Update HTML metadata for a simple photo page and set social preview images to the same portrait asset used on the page.",
+      "acceptanceCriteria": [
+        "The HTML <title> and meta description are present and in English.",
+        "og:image and twitter:image point to the Saddam Hussain photo asset used on the page (not a different preview image)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Update the document title and meta description to simple English text suitable for a photo-only page, and set Open Graph and Twitter image meta tags to reference the same portrait asset used in the UI (frontend/public/assets/generated/saddam-hussain-photo-hero-v2.dim_1000x1200.png) instead of frontend/public/assets/generated/og-preview.dim_1200x630.png."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Update usePageMeta usage (or simplify it) so the runtime document title/description remain correct for a photo-only page and stay in English, without introducing any additional visible elements."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Apply a minimalist, neutral, distraction-free theme that keeps focus on the portrait (no decorative backgrounds/patterns).",
+      "acceptanceCriteria": [
+        "The page uses a consistent minimalist theme (neutral background, unobtrusive spacing) and does not introduce decorative sections or UI elements beyond what is necessary to present the photo."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Adjust global styling to a clean, neutral palette (non-blue/purple), ensure the body/background is unobtrusive, and remove/disable any background-pattern utilities (e.g., pattern-bg) that would display additional imagery behind the portrait."
+        },
+        {
+          "path": "frontend/src/components/SiteLayout.tsx",
+          "operation": "modify",
+          "description": "Ensure no layout-level classes (e.g., pattern/background utilities) introduce decorative visuals; keep layout behavior either removed or fully neutral so the portrait remains the sole focal point."
+        }
+      ]
+    }
+  ]
+}

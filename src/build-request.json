@@ -1,0 +1,102 @@
+{
+  "kind": "build_request",
+  "title": "Create a photo-only tribute website for Saddam Hussain (match reference style)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Update the frontend so the site’s public experience is a single, photo-only page: the homepage must display only the uploaded photo of Saddam Hussain (no additional visible text, buttons, cards, navigation, footer content, or extra sections).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "can you make a website like this for saddam husaain I will upload his photo please publish his photo only"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Visiting / shows exactly one visible content element: the Saddam Hussain photo.",
+        "No navigation bar, footer, calls-to-action, forms, or other page sections are rendered on the homepage.",
+        "No other images (e.g., background patterns, icons, illustrations) are displayed on the page."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Remove or disable all other routes/pages so the deployed site does not expose additional content beyond the single photo page (e.g., /vision, /contact, /get-involved, /admin). Any non-root route should redirect to / or render the same photo-only page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "please publish his photo only"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Navigating directly to any existing non-root route (e.g., /vision, /contact, /admin) does not show other content pages and instead redirects to / or shows the same photo-only view.",
+        "Primary navigation links are not visible anywhere in the UI."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Update site metadata to align with a photo-only site: set the document title/description to English text for a simple photo page and ensure social preview images (Open Graph/Twitter) use the same uploaded Saddam Hussain photo asset rather than any other generated preview image.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Use English for any user-facing text in the build request.",
+          "please publish his photo only"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The HTML <title> and meta description are present and in English.",
+        "og:image and twitter:image point to the Saddam Hussain photo asset used on the page (not a different preview image)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Adopt a cohesive visual theme consistent with a minimal, photo-first reference-site style: a clean, neutral (non-blue/purple) palette with simple spacing and a distraction-free layout that keeps the focus on the portrait.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "https://chandramohanpatowary.in/ can you make a website like this"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The page uses a consistent minimalist theme (neutral background, unobtrusive spacing) and does not introduce decorative sections or UI elements beyond what is necessary to present the photo."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit any files under frontend/src/components/ui (Shadcn components are read-only).",
+    "Do not edit immutable hook/bootstrap paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useActor.ts, frontend/src/main.tsx.",
+    "Backend must remain single-actor (all Motoko logic in backend/main.mo); avoid adding new backend services."
+  ],
+  "nonGoals": [
+    "Implementing user accounts, admin dashboards, volunteer/contact forms, or any submission workflows.",
+    "Adding third-party authentication providers other than Internet Identity.",
+    "Adding real-time features (WebSockets/chat) or external databases/services."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": [
+      "Replace the portrait image with the user-provided Saddam Hussain photo (saddam-hussain-photo-hero.dim_1000x1200.png > saddam-hussain-photo-hero-v2.dim_1000x1200.png)"
+    ]
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}
